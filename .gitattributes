@@ -1,0 +1,2 @@
+# Mark MCP CI server as tooling — excluded from language detection
+datasync-ci-server.js linguist-documentation=true
