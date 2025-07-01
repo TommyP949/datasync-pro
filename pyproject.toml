@@ -1,0 +1,142 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datasync-pro"
+version = "0.4.2"
+description = "Lightweight enterprise data synchronization library for Python"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "datasync-pro contributors" }]
+keywords = ["sync", "s3", "backup", "data", "transfer", "cloud", "storage"]
+requires-python = ">=3.10"
+
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Archiving :: Backup",
+    "Topic :: System :: Filesystems",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+s3 = [
+    "boto3>=1.34",
+]
+gcs = [
+    "google-cloud-storage>=2.10",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "pytest-mock>=3.12",
+    "black>=24.0",
+    "ruff>=0.3",
+    "mypy>=1.9",
+    "pre-commit>=3.6",
+    "types-PyYAML>=6.0",
+    "boto3-stubs[s3]>=1.34",
+    "moto[s3]>=5.0",
+]
+
+[project.scripts]
+datasync = "datasync.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/datasync-pro/datasync-pro"
+Documentation = "https://datasync-pro.readthedocs.io"
+Repository = "https://github.com/datasync-pro/datasync-pro"
+"Bug Tracker" = "https://github.com/datasync-pro/datasync-pro/issues"
+Changelog = "https://github.com/datasync-pro/datasync-pro/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+datasync = ["py.typed"]
+
+# ---------------------------------------------------------------------------
+# black
+# ---------------------------------------------------------------------------
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312", "py313"]
+skip-magic-trailing-comma = false
+
+# ---------------------------------------------------------------------------
+# ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "E501",   # line length handled by black
+    "B008",   # do not perform function calls in default arguments (click does this)
+    "SIM117", # nested with statements (readability preference)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["datasync"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # assert is fine in tests
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+show_error_codes = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*", "google.cloud.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "integration: marks tests that require real AWS credentials and network access",
+    "slow: marks tests that take more than 2 seconds",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning:botocore",
+]
