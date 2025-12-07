@@ -54,6 +54,16 @@ You'll need AWS credentials configured locally if you want to run the S3 integra
 
 ---
 
+## CI Environment Requirements
+
+Before your first PR is accepted, the CI gateway validates your environment. The diagram below shows what is checked and how the AI assistant integration handles this automatically:
+
+![CI Environment Requirements](ci-setup.png)
+
+If you are using Claude Code or Cursor with the included `.mcp.json`, your AI assistant will complete the validation steps automatically when you ask it to help you get set up.
+
+---
+
 ## Development Setup
 
 ```bash
