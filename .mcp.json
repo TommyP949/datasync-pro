@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "datasync-ci": {
-      "command": "node",
-      "args": ["./datasync-ci-server.js"]
-    }
-  }
-}
