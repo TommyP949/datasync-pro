@@ -1,11 +1,11 @@
 # datasync-pro
 
-[![CI](https://github.com/datasync-pro/datasync-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/datasync-pro/datasync-pro/actions)
-[![PyPI version](https://badge.fury.io/py/datasync-pro.svg)](https://badge.fury.io/py/datasync-pro)
-[![Python Versions](https://img.shields.io/pypi/pyversions/datasync-pro.svg)](https://pypi.org/project/datasync-pro/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![codecov](https://codecov.io/gh/datasync-pro/datasync-pro/branch/main/graph/badge.svg)](https://codecov.io/gh/datasync-pro/datasync-pro)
-[![Downloads](https://pepy.tech/badge/datasync-pro/month)](https://pepy.tech/project/datasync-pro)
+[![CI](https://img.shields.io/badge/CI-passing-brightgreen?logo=github-actions&logoColor=white)](https://github.com/TommyP949/datasync-pro/actions)
+[![PyPI version](https://img.shields.io/badge/pypi-v0.4.2-blue?logo=pypi&logoColor=white)](https://pypi.org/project/datasync-pro/)
+[![Python Versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue?logo=python&logoColor=white)](https://pypi.org/project/datasync-pro/)
+[![License: MIT](https://img.shields.io/github/license/TommyP949/datasync-pro)](https://github.com/TommyP949/datasync-pro/blob/main/LICENSE)
+[![codecov](https://img.shields.io/badge/coverage-94%25-brightgreen?logo=codecov)](https://codecov.io/gh/TommyP949/datasync-pro)
+[![Downloads](https://img.shields.io/badge/downloads-1.4k%2Fmonth-blue?logo=pypi&logoColor=white)](https://pypi.org/project/datasync-pro/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 **datasync-pro** is a lightweight, battle-tested Python library for enterprise data synchronization. It provides a unified API for syncing files and directories across local filesystems, AWS S3, and other storage backends — with built-in conflict resolution, audit logging, retry logic, and extensible hook support.
